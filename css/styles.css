@@ -247,6 +247,14 @@ p { margin: 0; }
 .pill-warn { background: #fff4d6; border-color: #e2a412; color: #8a6200; }
 .pill-info { background: #e3f3fb; border-color: #2a95c9; color: #1a5f82; }
 .pill-success { background: #e4f6ea; border-color: #2e9d57; color: #1d6a3a; }
+.ds-block {
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center;
+  padding-top: 2.5rem; border-top: 1px solid var(--line);
+}
+.ds-block.reverse { grid-template-columns: 1.15fr 1fr; }
+.ds-block.reverse .case-copy { order: 2; }
+.ds-block h4 { margin-top: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--navy-deep); }
+.ds-block .tags { margin-top: 1rem; }
 .case-divider { padding-top: 2rem; border-top: 1px solid var(--line); }
 .case-divider h4 { margin-top: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--navy-deep); }
 .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -386,6 +394,9 @@ p { margin: 0; }
   .tl-marker,
   .tl-item:nth-child(even) .tl-marker { left: 0; right: auto; }
 
+  .ds-block,
+  .ds-block.reverse { grid-template-columns: 1fr; gap: 1.5rem; }
+  .ds-block.reverse .case-copy { order: 0; }
   .two-col { grid-template-columns: 1fr; gap: 0; }
   .two-col > div:last-child { padding-top: 0; }
 }
