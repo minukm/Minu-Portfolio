@@ -247,6 +247,16 @@ p { margin: 0; }
 .pill-warn { background: #fff4d6; border-color: #e2a412; color: #8a6200; }
 .pill-info { background: #e3f3fb; border-color: #2a95c9; color: #1a5f82; }
 .pill-success { background: #e4f6ea; border-color: #2e9d57; color: #1d6a3a; }
+.case-divider { padding-top: 2rem; border-top: 1px solid var(--line); }
+.case-divider h4 { margin-top: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--navy-deep); }
+.process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.process-grid .case-media { position: relative; }
+.process-grid .span-2 { grid-column: 1 / -1; max-width: 760px; justify-self: center; width: 100%; }
+.step-badge {
+  position: absolute; top: -14px; left: -14px; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--coral); color: #fff; font-weight: 700; font-size: .85rem;
+  box-shadow: 0 0 0 4px var(--paper);
+}
 .insight-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.75rem; }
 .insight { background: var(--cream); border-radius: var(--radius-sm); padding: 1.25rem; }
 .insight span { font-size: 1.8rem; }
@@ -382,6 +392,7 @@ p { margin: 0; }
 
 @media (max-width: 600px) {
   .about-cards,
+  .process-grid,
   .insight-row,
   .beyond-grid,
   .work-grid { grid-template-columns: 1fr; }

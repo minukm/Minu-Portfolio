@@ -86,6 +86,11 @@
       selectTab(next);
     });
   });
+  const linkedTab = tabs.find((t) => `#${t.getAttribute("aria-controls")}` === location.hash);
+  if (linkedTab) {
+    selectTab(linkedTab);
+    document.getElementById("xapps").scrollIntoView({ behavior: "instant" });
+  }
 
   // Work filters
   const filters = document.querySelectorAll(".filter");
