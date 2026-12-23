@@ -20,9 +20,30 @@
   navToggle.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") !== "true"));
   navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
+  // Projects submenu
+  document.querySelectorAll(".has-menu").forEach((item) => {
+    const toggle = item.querySelector(".submenu-toggle");
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      item.classList.toggle("open", open);
+    };
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    item.querySelectorAll(".submenu a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("click", (e) => { if (!item.contains(e.target)) setOpen(false); });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && item.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  });
+
   // Active nav link
   const sections = [...document.querySelectorAll("main section[id]")];
-  const linkFor = (id) => navLinks.querySelector(`a[href="#${id}"]:not(.btn)`);
+  const linkFor = (id) => navLinks.querySelector(`#nav-links > li > a[href="#${id}"]:not(.btn)`);
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const link = linkFor(entry.target.id);
@@ -89,7 +110,7 @@
   const linkedTab = tabs.find((t) => `#${t.getAttribute("aria-controls")}` === location.hash);
   if (linkedTab) {
     selectTab(linkedTab);
-    document.getElementById("xapps").scrollIntoView({ behavior: "instant" });
+    linkedTab.closest("section").scrollIntoView({ behavior: "instant" });
   }
 
   // Work filters
@@ -110,7 +131,28 @@
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = lightbox.querySelector("img");
   const closeBtn = lightbox.querySelector(".lightbox-close");
+  lightbox.insertAdjacentHTML("beforeend", `
+    <p class="lightbox-caption" hidden></p>
+    <button class="lightbox-nav prev" aria-label="Previous image" hidden>‹</button>
+    <button class="lightbox-nav next" aria-label="Next image" hidden>›</button>`);
+  const caption = lightbox.querySelector(".lightbox-caption");
+  const prevBtn = lightbox.querySelector(".lightbox-nav.prev");
+  const nextBtn = lightbox.querySelector(".lightbox-nav.next");
   let lastFocus = null;
+  let set = [];
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + set.length) % set.length;
+    const btn = set[current];
+    const img = btn.querySelector("img");
+    const text = btn.closest("figure")?.querySelector("figcaption")?.textContent || "";
+    lightboxImg.src = btn.dataset.full;
+    lightboxImg.alt = img.alt;
+    caption.textContent = text;
+    caption.hidden = !text;
+    prevBtn.hidden = nextBtn.hidden = set.length < 2;
+  };
   const closeLightbox = () => {
     lightbox.hidden = true;
     document.body.style.overflow = "";
@@ -119,15 +161,22 @@
   document.querySelectorAll(".zoom").forEach((btn) => {
     btn.addEventListener("click", () => {
       lastFocus = btn;
-      const img = btn.querySelector("img");
-      lightboxImg.src = btn.dataset.full;
-      lightboxImg.alt = img.alt;
+      const gallery = btn.closest("[data-gallery]");
+      set = gallery ? [...gallery.querySelectorAll(".zoom")] : [btn];
+      show(set.indexOf(btn));
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
       closeBtn.focus();
     });
   });
   closeBtn.addEventListener("click", closeLightbox);
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (set.length > 1 && e.key === "ArrowLeft") show(current - 1);
+    if (set.length > 1 && e.key === "ArrowRight") show(current + 1);
+  });
 })();

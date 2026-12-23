@@ -25,8 +25,19 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About me</a></li>
         <li><a href="#journey">My Journey</a></li>
-        <li><a href="#xapps">Solidworks xApps</a></li>
+        <li class="has-menu">
+          <a href="#projects">Projects</a>
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="projects-menu" aria-label="Show project areas">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="submenu" id="projects-menu">
+            <li><a href="projects.html#solidworks"><span class="jump-dot sw"></span>SOLIDWORKS xApps</a></li>
+            <li><a href="projects.html#delmiaworks"><span class="jump-dot dw"></span>DELMIAworks</a></li>
+            <li><a href="projects.html" class="submenu-all">View all projects →</a></li>
+          </ul>
+        </li>
         <li><a href="#work">Selected Work</a></li>
+        <li><a href="#beyond">Beyond Work</a></li>
         <li><a href="#contact" class="btn btn-small">Say hello</a></li>
       </ul>
     </nav>
@@ -47,7 +58,7 @@
             manufacturing ERP experiences at <strong>DELMIAworks</strong>, Dassault Systèmes.
           </p>
           <div class="hero-actions reveal">
-            <a href="#xapps" class="btn">View case studies</a>
+            <a href="#projects" class="btn">View projects</a>
             <a href="#journey" class="btn btn-ghost">My journey</a>
           </div>
           <ul class="hero-stats reveal" aria-label="Highlights">
@@ -217,212 +228,52 @@
       </div>
     </section>
 
-    <!-- SOLIDWORKS xAPPS -->
-    <section class="section xapps" id="xapps">
+    <!-- PROJECTS OVERVIEW -->
+    <section class="section projects-overview" id="projects">
       <div class="container">
-        <p class="eyebrow reveal">Solidworks xApps · Case studies</p>
-        <h2 class="section-title reveal">Portfolio support &amp; UX excellence at Dassault Systèmes.</h2>
+        <p class="eyebrow reveal">Projects</p>
+        <h2 class="section-title reveal">Enterprise UX at Dassault Systèmes.</h2>
+        <p class="section-lead reveal">From cloud CAD to manufacturing ERP — a look at the products I design for and the work behind them.</p>
 
-        <div class="tabs reveal" role="tablist" aria-label="Solidworks xApps case studies">
-          <button role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
-          <button role="tab" id="tab-ds" aria-controls="panel-ds" aria-selected="false" tabindex="-1">Design System</button>
-          <button role="tab" id="tab-ir" aria-controls="panel-ir" aria-selected="false" tabindex="-1">UX IR Tracking</button>
-          <button role="tab" id="tab-ue" aria-controls="panel-ue" aria-selected="false" tabindex="-1">User Engagement</button>
+        <div class="project-cards">
+          <article class="project-card reveal">
+            <a href="projects.html#solidworks" class="project-card-media" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/work/xdesign-graphics-area.png" alt="" loading="lazy">
+            </a>
+            <div class="project-card-body">
+              <span class="work-cat">SOLIDWORKS cloud · xDesign · xMold · xDrawings</span>
+              <h3>SOLIDWORKS xApps</h3>
+              <p>Seven case studies for SOLIDWORKS cloud apps on the 3DEXPERIENCE platform — portfolio projects plus initiatives that raised the UX quality bar.</p>
+              <div class="tags">
+                <span class="tag">Error Manager</span>
+                <span class="tag">Lost References</span>
+                <span class="tag">Messaging</span>
+                <span class="tag">Graphics Area</span>
+                <span class="tag">Design System</span>
+                <span class="tag">UX IR Tracking</span>
+                <span class="tag">User Engagement</span>
+              </div>
+              <a class="btn" href="projects.html#solidworks">View more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <a href="projects.html#delmiaworks" class="project-card-media project-card-placeholder" tabindex="-1" aria-hidden="true">
+              <span>DELMIA<em>works</em></span>
+            </a>
+            <div class="project-card-body">
+              <span class="work-cat">Manufacturing ERP · Real-time business systems</span>
+              <h3>DELMIAworks</h3>
+              <p>Designing intuitive, data-focused ERP experiences for manufacturing and real-time business systems.</p>
+              <div class="tags">
+                <span class="tag">3 case studies coming soon</span>
+              </div>
+              <a class="btn btn-ghost" href="projects.html#delmiaworks">View more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
-          <div class="case case-stacked">
-            <div class="case-copy">
-              <h3>Portfolio Support and UX Excellence Projects</h3>
-            </div>
-
-            <div class="ds-block stack">
-              <div class="case-copy">
-                <h4>Support portfolio projects assigned to me</h4>
-                <ol class="steps">
-                  <li><span>01</span>Support all portfolio projects assigned — collaborate with PD, Dev and QA and produce designs that meet best practices.</li>
-                  <li><span>02</span>Perform a QA assessment of all my projects for each FD, write relevant IRs and get those fixed.</li>
-                  <li><span>03</span>Create new enhancement reports (ERs) for constant improvement of xApps.</li>
-                  <li><span>04</span>Conduct PURE scenario testing after every release to keep the score low for xDesign and xDrawings.</li>
-                </ol>
-              </div>
-              <figure class="case-media">
-                <button class="zoom" data-full="assets/images/work/portfolio-support-table.png" aria-label="Enlarge list of assigned portfolio projects">
-                  <img src="assets/images/work/portfolio-support-table.png" alt="Table of portfolio projects assigned per FD, with ERs, titles, comments and spec links" loading="lazy">
-                </button>
-                <figcaption>List of projects assigned to me, available on My Dashboard.</figcaption>
-              </figure>
-            </div>
-
-            <div class="ds-block reverse">
-              <div class="case-copy">
-                <h4>Drive UX excellence in all xApps for my designed areas</h4>
-                <ol class="steps">
-                  <li><span>01</span><div><strong>Messaging</strong>
-                    <ul class="sub-list">
-                      <li>Research for messaging location.</li>
-                      <li>Update messaging guidelines (Design System).</li>
-                    </ul></div>
-                  </li>
-                  <li><span>02</span><div><strong>Graphics area</strong>
-                    <ul class="sub-list">
-                      <li>Mode bar redesign and update behavior — including responsiveness and small viewports.</li>
-                      <li>View cube (triad) redesign and update behavior.</li>
-                    </ul></div>
-                  </li>
-                </ol>
-              </div>
-              <figure class="case-media">
-                <button class="zoom" data-full="assets/images/work/xdesign-graphics-area.png" aria-label="Enlarge xDesign graphics area">
-                  <img src="assets/images/work/xdesign-graphics-area.png" alt="xDesign graphics area with the redesigned mode bar and view cube around a gingerbread model" loading="lazy">
-                </button>
-                <figcaption>xDesign graphics area — the mode bar at the top and the view cube (triad) in the corner.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-ds" aria-labelledby="tab-ds" hidden>
-          <div class="case case-stacked">
-            <div class="case-copy">
-              <h3>Design System Updation</h3>
-              <p class="case-sub">Guidelines I created so every designer on the team makes consistent decisions — and specs reach development complete.</p>
-            </div>
-
-            <div class="ds-block">
-              <div class="case-copy">
-                <h4>🔔 Messaging and Notifications</h4>
-                <p>Created basic messaging guidelines for all designers to follow. This includes when to use which type of message, along with examples to help with decision-making and choosing the right type of message.</p>
-                <div class="pill-row">
-                  <span class="pill pill-error">Error</span>
-                  <span class="pill pill-warn">Warning</span>
-                  <span class="pill pill-info">Info</span>
-                  <span class="pill pill-success">Success</span>
-                </div>
-              </div>
-              <figure class="case-media">
-                <button class="zoom" data-full="assets/images/work/design-system-messaging.png" aria-label="Enlarge messaging and notifications guideline">
-                  <img src="assets/images/work/design-system-messaging.png" alt="Messaging and notifications guideline with decision flows and notification message layout" loading="lazy">
-                </button>
-                <figcaption>Decision flows and the message layout for each notification type.</figcaption>
-              </figure>
-            </div>
-
-            <div class="ds-block reverse">
-              <div class="case-copy">
-                <h4>✏️ Inline Messaging Guidelines</h4>
-                <p>Created basic inline-messaging guidelines for all designers to follow. This includes when to use which type of inline message, along with examples to help with decision-making and choosing the right type of inline message.</p>
-                <div class="pill-row">
-                  <span class="pill pill-info">Status</span>
-                  <span class="pill pill-warn">Constrained</span>
-                  <span class="pill pill-success">Guided</span>
-                </div>
-              </div>
-              <figure class="case-media">
-                <button class="zoom" data-full="assets/images/work/design-system-inline.png" aria-label="Enlarge inline messaging guideline">
-                  <img src="assets/images/work/design-system-inline.png" alt="Inline messaging decision flow: when to use no, status, constrained or guided inline messages" loading="lazy">
-                </button>
-                <figcaption>A decision flow for when to use an inline message — and which type.</figcaption>
-              </figure>
-            </div>
-
-            <div class="ds-block">
-              <div class="case-copy">
-                <h4>📋 UI Design Quick Checklist</h4>
-                <p>A quick design checklist created to help cross-check the specs before sending them off for development, and to make sure all categories were covered.</p>
-                <div class="tags">
-                  <span class="tag">Labels &amp; button text</span>
-                  <span class="tag">UI controls</span>
-                  <span class="tag">Selection fields</span>
-                  <span class="tag">Sections</span>
-                </div>
-              </div>
-              <figure class="case-media">
-                <button class="zoom" data-full="assets/images/work/design-system-checklist.png" aria-label="Enlarge UI design quick checklist">
-                  <img src="assets/images/work/design-system-checklist.png" alt="UI Design Quick Checklist with do and don't guidance for labels, UI controls, selection fields and sections" loading="lazy">
-                </button>
-                <figcaption>Do's and don'ts per category, linked to the detailed guidelines.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-ir" aria-labelledby="tab-ir" hidden>
-          <div class="case case-stacked">
-            <div class="case-copy two-col">
-              <div>
-                <h3>UX IR Tracking Dashboard</h3>
-                <h4>A comprehensive UX quality assurance framework and reporting system</h4>
-                <p>Designed and implemented a data-driven UX/UI Quality Dashboard to track, categorize and visualize the status of hundreds of issues using standardized UX/UI terminologies. It gave clear visibility into the quality landscape and let stakeholders (UX/PD) filter IRs relevant to the user experience.</p>
-              </div>
-              <div>
-                <h4>Cross-functional collaboration and process discovery</h4>
-                <p>Collaborated with QA managers to understand their issue management methodologies, aligning UX-specific issue tracking with overall QA workflows to improve visibility and traceability. Drafted a UX issue prioritization framework to integrate these issues into FD planning — positioning the team for smoother implementation once cross-functional alignment is secured.</p>
-              </div>
-            </div>
-            <figure class="case-media wide">
-              <button class="zoom" data-full="assets/images/work/ux-ir-terms.png" aria-label="Enlarge UX/UI terms count dashboard">
-                <img src="assets/images/work/ux-ir-terms.png" alt="3DDashboard UX/UI Terms Count tab: terminology share pie chart, IR count per UX/UI term by state, and filterable term and issue lists" loading="lazy">
-              </button>
-              <figcaption><strong>UX/UI Terms Count</strong> — issues categorized with standardized UX/UI terminology (Visual, UX Generic, Interaction, Feedback, Content) and tracked by state across 1,900+ IRs.</figcaption>
-            </figure>
-            <figure class="case-media wide">
-              <button class="zoom" data-full="assets/images/work/ux-ir-dashboard.png" aria-label="Enlarge IR task owner dashboard">
-                <img src="assets/images/work/ux-ir-dashboard.png" alt="3DDashboard IR Task Owner tab: UX IR task owners bar chart, owners by team pie chart and IR task list" loading="lazy">
-              </button>
-              <figcaption><strong>IR Task Owner</strong> — who owns each UX issue across UX, Dev, PD and QA teams, with a filterable task list so stakeholders can focus on what matters to the user experience.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-ue" aria-labelledby="tab-ue" hidden>
-          <div class="case case-stacked">
-            <div class="case-copy">
-              <h3>Customer Visits and Usability Testing</h3>
-              <h4>Visited customers for better customer engagement</h4>
-              <p>Visited customers to understand their workflow in their own workspace and observe their interaction with SOLIDWORKS and drawing sheets. Shared findings with the wider UX team and PDs to create ERs and IRs.</p>
-              <div class="insight-row">
-                <div class="insight"><span>😡</span><strong>Frustrated</strong><p>Pain points in the current workflow.</p></div>
-                <div class="insight"><span>😤</span><strong>Must have</strong><p>Capabilities users can't work without.</p></div>
-                <div class="insight"><span>😕</span><strong>Wished</strong><p>Opportunities that would delight.</p></div>
-              </div>
-            </div>
-            <figure class="case-media wide">
-              <button class="zoom" data-full="assets/images/work/customer-visits.png" aria-label="Enlarge customer visit findings">
-                <img src="assets/images/work/customer-visits.png" alt="Customer visit board: workflow map, opportunity areas, emotion map and collected enhancement ideas" loading="lazy">
-              </button>
-              <figcaption>From the customer's end-to-end workflow and emotion map to prioritized opportunity areas and specific enhancement ideas.</figcaption>
-            </figure>
-
-            <div class="case-copy case-divider">
-              <h4>Conducted usability testing for xApps projects and requirement gathering</h4>
-              <p>Conducted multiple usability tests to gather user feedback on existing and new features throughout my time with the xApps team, for xDesign and xDrawings.</p>
-            </div>
-            <div class="process-grid">
-              <figure class="case-media">
-                <span class="step-badge">01</span>
-                <button class="zoom" data-full="assets/images/work/usability-task-sheets.png" aria-label="Enlarge usability test task sheets">
-                  <img src="assets/images/work/usability-task-sheets.png" alt="Moderator guide and task sheets for a usability test" loading="lazy">
-                </button>
-                <figcaption>Create moderator guides and task sheets for testing, and define the data to be collected.</figcaption>
-              </figure>
-              <figure class="case-media">
-                <span class="step-badge">02</span>
-                <button class="zoom" data-full="assets/images/work/usability-findings.png" aria-label="Enlarge usability findings table">
-                  <img src="assets/images/work/usability-findings.png" alt="Findings table with usability issues, quotes and recommendations per participant" loading="lazy">
-                </button>
-                <figcaption>Compile the findings and extract actionable insights, categorized by user feedback, enhancement ideas, observations, bugs and more.</figcaption>
-              </figure>
-              <figure class="case-media span-2">
-                <span class="step-badge">03</span>
-                <button class="zoom" data-full="assets/images/work/usability-top5-issues.png" aria-label="Enlarge top 5 usability issues">
-                  <img src="assets/images/work/usability-top5-issues.png" alt="Top 5 usability issues table with categories, suggestions and user comments" loading="lazy">
-                </button>
-                <figcaption>Prioritize the key issues and pain points, and share the top usability problems identified during testing with the entire UX team.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
+        <p class="work-more reveal"><a href="projects.html" class="link-arrow">View all projects</a></p>
       </div>
     </section>
 
@@ -501,28 +352,8 @@
       <div class="container">
         <p class="eyebrow reveal">Beyond Work</p>
         <h2 class="section-title reveal">What keeps me curious off-screen.</h2>
-        <div class="beyond-grid">
-          <article class="beyond-card reveal">
-            <div class="beyond-icon" aria-hidden="true">✏️</div>
-            <h3>Sketching</h3>
-            <p>Helps me express my creativity and relax.</p>
-          </article>
-          <article class="beyond-card reveal">
-            <div class="beyond-icon" aria-hidden="true">✂️</div>
-            <h3>Craft making</h3>
-            <p>I love exploring new techniques — it's always fun to create something with my hands.</p>
-          </article>
-          <article class="beyond-card reveal">
-            <div class="beyond-icon" aria-hidden="true">🧭</div>
-            <h3>Traveling</h3>
-            <p>New places, cultures and adventures. So far I've explored parts of Europe and India.</p>
-          </article>
-          <article class="beyond-card reveal">
-            <div class="beyond-icon" aria-hidden="true">🌱</div>
-            <h3>Gardening</h3>
-            <p>My favourite pastime — learning patience the slow way.</p>
-          </article>
-        </div>
+        <div class="beyond-tiles" data-beyond></div>
+        <p class="beyond-more reveal"><a href="beyond.html" class="link-arrow">Explore all galleries</a></p>
       </div>
     </section>
 
@@ -552,6 +383,8 @@
     <img src="" alt="">
   </div>
 
+  <script src="js/beyond-data.js"></script>
+  <script src="js/beyond.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

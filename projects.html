@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Minu Kumar, UX Designer</title>
+  <meta name="description" content="UX case studies by Minu Kumar for SOLIDWORKS xApps and DELMIAworks at Dassault Systèmes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="index.html" class="brand" aria-label="Minu Kumar, home">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Minu Kumar</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#journey">My Journey</a></li>
+        <li class="has-menu">
+          <a href="projects.html" class="active" aria-current="page">Projects</a>
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="projects-menu" aria-label="Show project areas">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="submenu" id="projects-menu">
+            <li><a href="#solidworks"><span class="jump-dot sw"></span>SOLIDWORKS xApps</a></li>
+            <li><a href="#delmiaworks"><span class="jump-dot dw"></span>DELMIAworks</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#work">Selected Work</a></li>
+        <li><a href="beyond.html">Beyond Work</a></li>
+        <li><a href="index.html#contact" class="btn btn-small">Say hello</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+        <h1 class="page-title">Projects</h1>
+        <p class="hero-lead">Case studies from my work as a UX designer at Dassault Systèmes. Each one walks through the full design process — from identifying the problem to the final solution.</p>
+        <div class="jump-links">
+          <a href="#solidworks" class="jump-link"><span class="jump-dot sw"></span>SOLIDWORKS xApps</a>
+          <a href="#delmiaworks" class="jump-link"><span class="jump-dot dw"></span>DELMIAworks</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLIDWORKS xAPPS -->
+    <section class="section xapps" id="solidworks">
+      <div class="container">
+        <p class="eyebrow reveal">SOLIDWORKS xApps · xDesign · xMold · xDrawings</p>
+        <h2 class="section-title reveal">SOLIDWORKS cloud apps on the 3DEXPERIENCE platform.</h2>
+
+        <div class="group-head reveal">
+          <div>
+            <h3>Portfolio projects</h3>
+            <p>Projects assigned to me across xDesign, xMold and xDrawings. For each, I collaborate with PD, Dev and QA to produce designs that meet best practices, assess quality every FD, raise IRs and ERs, and run PURE scenario testing after each release.</p>
+          </div>
+          <button class="zoom group-thumb" data-full="assets/images/work/portfolio-support-table.png" aria-label="Enlarge list of assigned portfolio projects">
+            <img src="assets/images/work/portfolio-support-table.png" alt="List of portfolio projects assigned to me, per FD" loading="lazy">
+            <span>Projects assigned to me</span>
+          </button>
+        </div>
+        <div class="cs-grid cols-2" data-projects="solidworks" data-category="Portfolio project"></div>
+
+        <div class="group-head reveal">
+          <div>
+            <h3>UX excellence</h3>
+            <p>Initiatives beyond my assigned features — raising the quality bar for the whole UX team and the products we ship.</p>
+          </div>
+        </div>
+        <div class="cs-grid" data-projects="solidworks" data-category="UX excellence"></div>
+      </div>
+    </section>
+
+    <!-- DELMIAWORKS -->
+    <section class="section delmiaworks" id="delmiaworks">
+      <div class="container">
+        <p class="eyebrow reveal">DELMIAworks · Manufacturing ERP</p>
+        <h2 class="section-title reveal">Data-focused ERP experiences for manufacturing.</h2>
+        <p class="section-lead reveal">I moved to DELMIAworks to broaden my design and research experience in manufacturing and real-time business systems.</p>
+        <div class="cs-grid" data-projects="delmiaworks"></div>
+      </div>
+    </section>
+
+    <section class="section back-home">
+      <div class="container back-home-inner reveal">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+        <a class="link-arrow" href="index.html#contact">Let's talk</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Minu Kumar. Designed with care in Pune.</p>
+      <a href="#top" class="link-arrow up">Back to top</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button class="lightbox-close" aria-label="Close preview">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

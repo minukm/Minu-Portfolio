@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case study — Minu Kumar, UX Designer</title>
+  <meta name="description" content="A UX case study by Minu Kumar — the full design process from problem to final solution.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-case">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="index.html" class="brand" aria-label="Minu Kumar, home">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Minu Kumar</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#journey">My Journey</a></li>
+        <li class="has-menu">
+          <a href="projects.html" class="active">Projects</a>
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="projects-menu" aria-label="Show project areas">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="submenu" id="projects-menu">
+            <li><a href="projects.html#solidworks"><span class="jump-dot sw"></span>SOLIDWORKS xApps</a></li>
+            <li><a href="projects.html#delmiaworks"><span class="jump-dot dw"></span>DELMIAworks</a></li>
+            <li><a href="projects.html" class="submenu-all">View all projects →</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#work">Selected Work</a></li>
+        <li><a href="beyond.html">Beyond Work</a></li>
+        <li><a href="index.html#contact" class="btn btn-small">Say hello</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div id="case-study"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Minu Kumar. Designed with care in Pune.</p>
+      <a href="#top" class="link-arrow up">Back to top</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button class="lightbox-close" aria-label="Close preview">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
