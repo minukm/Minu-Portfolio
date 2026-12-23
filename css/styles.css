@@ -541,14 +541,26 @@ p { margin: 0; }
 .gallery-album-head h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; color: var(--navy-deep); }
 .gallery-album-head p { margin-top: .4rem; color: var(--muted); max-width: 60ch; }
 .gallery-grid { columns: 3 280px; column-gap: 1.25rem; }
-.gallery-item { break-inside: avoid; margin: 0 0 1.25rem; }
-.gallery-item .zoom {
-  display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden;
-  background: var(--paper); cursor: zoom-in; box-shadow: var(--shadow);
+.gallery-item {
+  break-inside: avoid; margin: 0 0 1.25rem; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 10px 24px -18px rgba(10, 42, 66, .45);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
+.gallery-item:hover { transform: translateY(-4px); border-color: var(--coral); box-shadow: var(--shadow); }
+.gallery-item .zoom { display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: var(--cream); cursor: zoom-in; }
 .gallery-item img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
-.gallery-item .zoom:hover img { transform: scale(1.04); }
-.gallery-item figcaption { margin-top: .55rem; font-size: .9rem; color: var(--muted); }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item figcaption { padding: .8rem 1rem .9rem; display: grid; gap: .2rem; border-top: 1px solid var(--line); }
+.gallery-item figcaption strong { font-size: .98rem; font-weight: 600; color: var(--navy-deep); line-height: 1.35; }
+.gallery-item figcaption span { font-size: .8rem; color: var(--coral); font-weight: 500; }
+.gallery-actions { margin-top: 1.5rem; }
+.gallery-link { display: inline-flex; align-items: center; gap: .55rem; }
+.gallery-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+  padding: 2rem 2.25rem; border-radius: 24px; background: var(--coral-soft);
+}
+.gallery-cta h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; color: var(--navy-deep); }
+.gallery-cta p { margin-top: .3rem; color: var(--ink); }
 .beyond-art { background: var(--tint); }
 .beyond-art span { font-size: 4.5rem; }
 .page-gallery .coming-soon { margin: 0 0 1rem; }

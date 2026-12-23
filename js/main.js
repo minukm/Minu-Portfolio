@@ -146,7 +146,7 @@
     current = (i + set.length) % set.length;
     const btn = set[current];
     const img = btn.querySelector("img");
-    const text = btn.closest("figure")?.querySelector("figcaption")?.textContent || "";
+    const text = btn.dataset.caption || btn.closest("figure")?.querySelector("figcaption")?.textContent || "";
     lightboxImg.src = btn.dataset.full;
     lightboxImg.alt = img.alt;
     caption.textContent = text;
