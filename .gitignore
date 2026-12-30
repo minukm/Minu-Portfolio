@@ -2,3 +2,9 @@
 _source_repo/
 .DS_Store
 Thumbs.db
+
+# Source image drop folder (processed copies live in assets/images/)
+assets/images/Projects/
+
+# Local agent configuration (contains internal paths)
+AGENTS.md

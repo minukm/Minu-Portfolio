@@ -36,11 +36,116 @@ window.PORTFOLIO = (() => {
       title: "Error Manager Dialogue",
       short: "Error Manager",
       summary: "One place for users to review, understand and act on every error and warning in their design.",
-      meta: { Role: "UX Designer", Product: "SOLIDWORKS xApps", Team: "PD, Dev, QA", Tools: "Figma, 3DEXPERIENCE" },
+      cover: IMG + "error-manager-solution-1.png",
+      meta: { Role: "UX Designer", Product: "SOLIDWORKS xDesign", Team: "PD, Dev, QA", Tools: "Adobe XD, 3DEXPERIENCE", Shipped: "R2024x FD03" },
       steps: {
+        overview: {
+          html: `<p>In parametric CAD, one edit can ripple through dozens of dependent features. When that happens in xDesign, errors and warnings pile up across the Design Manager tree — and users are left to hunt them down one by one.</p>
+                 <p>I designed the <strong>Error and Warning Manager</strong>: a single, always-reachable dialog that gathers every failure in the model, ranks it by severity, points to where it lives in the tree and the 3D model, and lets users fix it without leaving the list.</p>`,
+        },
         research: {
-          html: `<p>Usability testing on messaging surfaced a clear need: users wanted <strong>one place for messages</strong>. Participants asked to stack all messages together, keep an error history and see how many messages need attention.</p>
+          html: `<p>I started with an <strong>audit of messaging patterns across the application</strong>, then ran usability sessions where participants modelled, edited and deliberately broke designs while thinking aloud. Every comment was logged against an observation and an insight, and colour-coded into themes.</p>
+                 <p>Three pain points kept coming back:</p>
+                 <ul>
+                   <li><strong>No hierarchy for errors.</strong> Failures were shown the same way wherever they occurred, so users couldn't tell what mattered most or where to start.</li>
+                   <li><strong>Hidden scale.</strong> Users didn't realise that one change had triggered <em>multiple</em> failures — or which features and entities were affected.</li>
+                   <li><strong>No path to resolution.</strong> Messages described what went wrong but not how to fix it, leaving users stuck mid-modelling.</li>
+                 </ul>
                  <blockquote>"Would prefer to stack all messages at one place and should be able to go to the previous messages by choice."</blockquote>`,
+          media: [
+            { src: IMG + "error-manager-research-1.png", alt: "Usability findings table: user comments, observations and colour-coded insights for message images", caption: "Session notes — every comment mapped to an observation and a colour-coded insight." },
+            { src: IMG + "error-manager-research-3.png", alt: "Usability findings table for a second participant", caption: "Recurring themes: red reads as error, the set-level icon helps, highlighting in the graphics area is essential." },
+            { src: IMG + "error-manager-research-2.png", alt: "Usability findings table including feedback on the error manager prototype", caption: "Users asked for better set-level messages and a list of every error in one place." },
+            { src: IMG + "error-manager-research-4.png", alt: "Usability findings table showing incomplete information and hover behaviour insights", caption: "Incomplete information and missing selection feedback slowed recovery." },
+            { src: IMG + "error-manager-mapping.png", alt: "Diagram mapping errors and warnings from the Design Manager tree into a single Error/Warning manager dialog", caption: "Mapping how errors surface today — tree icons, set-level badges and pop-ups — into one manager.", wide: true },
+          ],
+        },
+        problem: {
+          html: `<p>After their last modification, users were <strong>left in the dark</strong>: they didn't know which errors had appeared, how many features had failed, or which one caused the rest. Error icons cascaded down the tree, and each message lived in a different place.</p>
+                 <p>That <strong>fragmentation made recovery slow and stressful</strong> — users expanded folders one by one, hovered over icons and rolled back features just to understand what had broken.</p>
+                 <blockquote><strong>How might we</strong> give users one clear view of everything that broke, tell them what to fix first, and let them fix it right there?</blockquote>`,
+          media: [
+            { src: IMG + "error-manager-problem.png", alt: "xDesign Design Manager tree with error icons on many nested features and an empty-looking model", caption: "One change, many failures: error icons cascade through the tree with no summary of what broke or why.", wide: true },
+          ],
+        },
+        define: {
+          html: `<p>Synthesising the sessions gave us the design principles for the dialog:</p>
+                 <ul>
+                   <li><strong>One list, everything in it.</strong> "List of errors/warnings in one place is required."</li>
+                   <li><strong>Severity at a glance.</strong> Red reads as a real problem, orange as something that can wait — warnings feel less scary.</li>
+                   <li><strong>Keep the hierarchy.</strong> Sorting by set and feature, consistent with the Design Manager, helps users find issues faster.</li>
+                   <li><strong>Show, don't tell.</strong> Highlighting the failing feature in the tree and the model builds confidence before editing or deleting.</li>
+                   <li><strong>Guide, don't auto-fix.</strong> Users were wary of a one-click "Resolve" that might change their design intent; they wanted options and control.</li>
+                 </ul>`,
+        },
+        ideate: {
+          html: `<p>The concept: a <strong>centralised dialog that groups errors by severity</strong>, with filtering and an entry point that's always one click away.</p>
+                 <p>I explored five end-to-end options in the product context and iterated with PD and Dev on:</p>
+                 <ul>
+                   <li><strong>Access</strong> — an easy way to open the manager from anywhere while working within technical limitations.</li>
+                   <li><strong>Look and feel</strong> — how the dialog sits alongside the model without hiding it.</li>
+                   <li><strong>Content</strong> — which kinds of messages belong in the manager and which stay inline.</li>
+                   <li><strong>Filtering</strong> — where filters live and what users can filter by.</li>
+                   <li><strong>Mapping</strong> — linking each row to its feature in the Design Manager tree and in the graphics area.</li>
+                   <li><strong>Selection actions</strong> — what users can do once they select a feature in the list.</li>
+                   <li><strong>Fix in place</strong> — editing the failing feature directly from the manager instead of hunting for it.</li>
+                 </ul>`,
+          media: [
+            { src: IMG + "error-manager-ideation.png", alt: "Five storyboarded design options for the error manager shown as screen sequences", caption: "Five concepts storyboarded as screen flows before converging on one direction.", wide: true },
+          ],
+        },
+        design: {
+          html: `<p>I built <strong>working prototypes in Adobe XD</strong> that walked through the full journey: a change breaks the model, the user opens the manager, filters the list, selects a failing feature to see it highlighted in the tree and model, then edits it straight from the dialog.</p>
+                 <p>Key interaction details in the spec:</p>
+                 <ul>
+                   <li>Filter by type — <strong>Errors</strong> and <strong>Warnings</strong> toggles at the top.</li>
+                   <li>Columns for <strong>Feature/Entity</strong>, <strong>Set</strong> and <strong>Information</strong>; the Set column expands into a filter for the sets in the session.</li>
+                   <li>Selecting a row shows the full message in an information panel below the list.</li>
+                   <li>A context menu to <strong>Edit, Deactivate or Delete</strong> a feature directly from the manager; Edit opens the feature as a second tab in the same dialog.</li>
+                   <li>A refresh reminder and button so the list reflects the latest state of the model.</li>
+                 </ul>`,
+          media: [
+            { src: IMG + "error-manager-prototype.png", alt: "Annotated Feedback manager dialog prototype showing filters, columns, context menu and refresh", caption: "Annotated prototype spec — filtering, set column, information panel, context-menu edits and refresh.", wide: true },
+          ],
+        },
+        validate: {
+          html: `<p>I reviewed the design with <strong>product managers</strong> and tested the prototype with <strong>users handling complex, multi-failure models</strong>. Participants broke a design on purpose ("Delete all"), launched the manager and worked through the failures.</p>
+                 <p>What we heard:</p>
+                 <ul>
+                   <li>The list immediately oriented users — they no longer had to step through the tree feature by feature.</li>
+                   <li>Sorting by set and operation, and colour-coded severity, helped them decide what to tackle first.</li>
+                   <li>Editing from the context menu felt natural and saved them from searching for the feature.</li>
+                 </ul>
+                 <blockquote>"Liked the error manager, this is all I needed."</blockquote>
+                 <blockquote>"Oh yes I like this! Having this list is nice, I can skip going to them one by one."</blockquote>
+                 <p>Testing also surfaced refinements that fed into the final design: <strong>update the list in real time</strong> as issues are resolved, a clearer <strong>count of errors</strong>, room to <strong>read long messages</strong> in full, and the ability to <strong>keep the dialog open</strong> while editing.</p>`,
+        },
+        solution: {
+          html: `<p>The shipped <strong>Error and Warning Manager</strong> gives users one interactive dialog to identify and resolve model errors:</p>
+                 <ul>
+                   <li><strong>Centralised list</strong> of every error and warning in the model, grouped by feature, set and component.</li>
+                   <li><strong>Severity at a glance</strong> with error and warning icons, plus filters to focus on one type.</li>
+                   <li><strong>Mapping</strong> from each row to the failing feature in the Design Manager tree and the 3D model.</li>
+                   <li><strong>Clear guidance</strong> — the information panel explains what failed and suggests how to fix it.</li>
+                   <li><strong>Fix in place</strong> — Edit, Deactivate or Delete the feature right from the list.</li>
+                 </ul>
+                 <p>It launched in <strong>SOLIDWORKS Cloud R2024x FD03</strong>. See it in action in <a href="https://www.youtube.com/watch?v=n-XnwNtitAg&amp;list=PLiKqXuECiKNLOfRaPw50Z9JlULCJsHHA3&amp;index=4&amp;t=56s" target="_blank" rel="noopener">What's New in SOLIDWORKS Cloud R2024x FD03</a> (from 0:56).</p>
+                 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/n-XnwNtitAg?start=56" title="What's New in SOLIDWORKS Cloud R2024x FD03 — Error and Warning Manager" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`,
+          media: [
+            { src: IMG + "error-manager-solution-1.png", alt: "Shipped Error and Warning Manager listing a mirror error and a fillet warning next to the 3D model", caption: "Errors and warnings listed with set, component and a clear explanation of what failed." },
+            { src: IMG + "error-manager-solution-2.png", alt: "Context menu with Edit, Deactivate and Delete on a fillet warning in the Error and Warning Manager", caption: "Fix in place: Edit, Deactivate or Delete the failing feature from the list." },
+          ],
+        },
+        impact: {
+          html: `<p>The Error Manager turned error recovery from a scavenger hunt into a guided task. Its likely impact on the product and business:</p>
+                 <ul>
+                   <li><strong>Faster recovery</strong> — users see every failure at once and jump straight to the cause, instead of expanding the tree and rolling back features.</li>
+                   <li><strong>Less abandonment and frustration</strong> — clear guidance keeps users modelling instead of starting over, especially newer cloud users.</li>
+                   <li><strong>Fewer support requests</strong> — "why did my model break?" becomes self-serve.</li>
+                   <li><strong>Stronger adoption of the cloud apps</strong> — a highlighted capability in the R2024x FD03 release, closing a gap users noticed when comparing with other CAD tools.</li>
+                   <li><strong>A reusable pattern</strong> — severity, mapping and fix-in-place can guide how other xApps handle errors, supporting consistent messaging across the portfolio.</li>
+                 </ul>
+                 <p><strong>What I learned:</strong> users don't want magic fixes — they want visibility and control. Showing exactly where a problem is, and letting them act on it, builds more trust than an automatic "Resolve".</p>`,
         },
       },
     },
