@@ -400,60 +400,253 @@ window.PORTFOLIO = (() => {
       id: "design-system",
       group: "solidworks",
       category: "UX excellence",
-      title: "Design System Updation",
-      summary: "Messaging, inline-messaging and UI checklist guidelines so every designer makes consistent decisions.",
-      cover: IMG + "design-system-inline.png",
-      meta: { Role: "UX Designer", Product: "SOLIDWORKS xApps design system", Team: "UX team", Tools: "Figma, Confluence-style wiki" },
+      title: "Evolving the xApps Design System",
+      short: "Design System Updation",
+      summary: "Messaging, inline messaging, contextual toolbar, checkbox and switch guidelines — plus a spec checklist every feature author reads.",
+      cover: IMG + "design-system-toolbar.png",
+      meta: { Role: "UX Designer (contributor)", Product: "SOLIDWORKS xApps design system", Team: "UX team, PD, Dev", Tools: "Adobe XD, Figma, internal wiki" },
       steps: {
         overview: {
-          html: `<p>Guidelines I created so every designer on the team makes consistent decisions — and specs reach development complete.</p>`,
+          html: `<p>A design system only works if people can find the answer they need at the moment they need it. Working with the UX team, I helped <strong>extend and update the SOLIDWORKS xApps design system</strong> — filling gaps in component guidance and turning recurring review comments into rules everyone can follow.</p>
+                 <div class="taxonomy">
+                   <div class="tax-card" style="--tone:#d93a4f"><h5>Messaging &amp; notifications</h5><p>When to show an error, warning, information or success message, and what it says.</p></div>
+                   <div class="tax-card" style="--tone:#2a95c9"><h5>Inline messaging</h5><p>Status, constraint and guidance messages placed right next to the input.</p></div>
+                   <div class="tax-card" style="--tone:#f2b843"><h5>Contextual toolbars</h5><p>Sizing, spacing and grouping for mouse and touch.</p></div>
+                   <div class="tax-card" style="--tone:#2e9d57"><h5>Checkboxes &amp; switches</h5><p>Which control to use, how to label it and how it behaves.</p></div>
+                   <div class="tax-card" style="--tone:#0f3d5e"><h5>UI Design Quick Checklist</h5><p>A must-read for everyone writing specs for new feature requirements.</p></div>
+                 </div>`,
         },
-        solution: [
+        problem: {
+          html: `<p>The xApps were growing fast, with many designers, product definition (PD) owners and developers shaping features in parallel. Where the design system was silent or outdated, each person filled the gap differently:</p>
+                 <ul>
+                   <li><strong>Missing guidance</strong> for everyday components — contextual toolbars, checkboxes versus switches, inline messages.</li>
+                   <li><strong>Different sizes and spacing</strong> for the same toolbar in different apps, and no rules for touch.</li>
+                   <li><strong>Messages written ad hoc</strong>, with mixed types and expert language.</li>
+                   <li><strong>Specs reaching development incomplete</strong> — labels, states and edge cases were discovered late, causing rework and UX issues after release.</li>
+                 </ul>
+                 <blockquote><strong>How might we</strong> make the right decision the easy decision — for designers, PD and developers — before a spec is handed to development?</blockquote>`,
+        },
+        research: {
+          html: `<ul>
+                   <li><strong>Component audit across xApps</strong> — collected screenshots of toolbars, checkboxes, switches and messages to compare sizes, spacing, labels and behaviour.</li>
+                   <li><strong>Review comments and recurring questions</strong> — the same feedback kept appearing in spec reviews (label case, OK/Cancel versus Close, too many primary buttons, missing field prompts).</li>
+                   <li><strong>Issue data</strong> — UX/UI issues reported against the apps (see the <a href="case-study.html?p=ux-ir-tracking">UX IR Tracking Dashboard</a>) showed visual and layout problems as the largest group.</li>
+                   <li><strong>Messaging research</strong> — the months-long messaging audit and usability tests from the <a href="case-study.html?p=messaging">Messaging</a> project.</li>
+                 </ul>`,
+        },
+        define: {
+          html: `<p>I framed a few principles for every guideline I worked on:</p>
+                 <ul>
+                   <li><strong>Decision first.</strong> Start with <em>when</em> to use a component, not just how it looks.</li>
+                   <li><strong>Measurable specs.</strong> Exact sizes, padding and row heights, so there is nothing to interpret.</li>
+                   <li><strong>Mouse and touch.</strong> Every interactive component defines both.</li>
+                   <li><strong>Show, don't just tell.</strong> Examples and do's and don'ts beside every rule.</li>
+                   <li><strong>Reachable at the right moment.</strong> A short checklist links back to the detailed pages, so spec authors read it while they write.</li>
+                 </ul>`,
+        },
+        ideate: {
+          html: `<p>Each guideline page follows the same structure, so readers always know where to look:</p>
+                 <div class="flow-steps">
+                   <div class="flow-step"><i>01</i><b>Usage</b><span>When to use it, and when not to</span></div>
+                   <div class="flow-step"><i>02</i><b>Anatomy</b><span>The parts and their names</span></div>
+                   <div class="flow-step"><i>03</i><b>Sizing &amp; spacing</b><span>Mouse and touch values</span></div>
+                   <div class="flow-step"><i>04</i><b>States &amp; behaviour</b><span>Default, hover, disabled, error</span></div>
+                   <div class="flow-step"><i>05</i><b>Content</b><span>Labels, case and wording</span></div>
+                 </div>
+                 <p>Drafts went through the UX team's review cycle, and decision-heavy topics such as messaging were turned into flowcharts.</p>`,
+        },
+        design: [
           {
-            html: `<h4>🔔 Messaging and Notifications</h4>
-                   <p>Basic messaging guidelines for all designers to follow: when to use which type of message, with examples to help choose the right one.</p>
+            html: `<h4>Contextual toolbars</h4>
+                   <p>Defined toolbar sizing for <strong>mouse and touch</strong>, so the same toolbar scales predictably across devices: button size including border, margins, padding, row height and the font for section labels.</p>`,
+            media: [{ src: IMG + "design-system-toolbar.png", alt: "Contextual toolbar sizing for mouse and touch, with margins, padding, row height and button sizes", caption: "Contextual toolbar sizing — mouse and touch variants, plus the sectioned toolbar.", wide: true }],
+          },
+          {
+            html: `<h4>Checkboxes and switches</h4>
+                   <p>Two controls that look interchangeable but behave differently. The guideline makes the choice explicit:</p>
+                   <div class="ctrl-compare">
+                     <div class="ctrl-card">
+                       <h5>Checkbox</h5>
+                       <div class="ctrl-demo"><span class="fake-check on">Show dimensions</span><span class="fake-check">Show relations</span><span class="fake-check on">Merge result</span></div>
+                       <ul><li>Select one or more options from a list.</li><li>Takes effect when the user confirms (OK or Apply).</li><li>Label describes the option, not the action.</li></ul>
+                     </div>
+                     <div class="ctrl-card">
+                       <h5>Switch</h5>
+                       <div class="ctrl-demo"><span class="fake-switch on">Snap to grid<i></i></span><span class="fake-switch">Show origin<i></i></span></div>
+                       <ul><li>Turns a single setting on or off.</li><li>Takes effect immediately, with no confirm step.</li><li>Label names the setting; the switch shows its state.</li></ul>
+                     </div>
+                   </div>`,
+          },
+          {
+            html: `<h4>Messaging and notifications</h4>
+                   <p>Guidelines for when to use which type of message, with decision flows and the anatomy of each message — what happened, why, and how to fix it.</p>
                    <div class="pill-row"><span class="pill pill-error">Error</span><span class="pill pill-warn">Warning</span><span class="pill pill-info">Info</span><span class="pill pill-success">Success</span></div>`,
             media: [{ src: IMG + "design-system-messaging.png", alt: "Messaging and notifications guideline with decision flows and message layout", caption: "Decision flows and the message layout for each notification type." }],
           },
           {
-            html: `<h4>✏️ Inline Messaging Guidelines</h4>
-                   <p>When to use which type of inline message, with examples to help choose the right one.</p>
+            html: `<h4>Inline messaging</h4>
+                   <p>When a message belongs next to the input instead of in a notification, and which type to use.</p>
                    <div class="pill-row"><span class="pill pill-info">Status</span><span class="pill pill-warn">Constrained</span><span class="pill pill-success">Guided</span></div>`,
             media: [{ src: IMG + "design-system-inline.png", alt: "Inline messaging decision flow", caption: "A decision flow for when to use an inline message — and which type." }],
           },
           {
-            html: `<h4>📋 UI Design Quick Checklist</h4>
-                   <p>A quick checklist to cross-check specs before sending them to development, and make sure every category is covered.</p>
-                   <div class="tags"><span class="tag">Labels &amp; button text</span><span class="tag">UI controls</span><span class="tag">Selection fields</span><span class="tag">Sections</span></div>`,
+            html: `<h4>UI Design Quick Checklist</h4>
+                   <p>Detailed guidelines only help if people read them. I created a <strong>one-page checklist that everyone writing a spec for a new feature requirement needs to read</strong> before handing it to development. Each category lists the key do's and don'ts and links to the full guideline.</p>
+                   <div class="tags"><span class="tag">Labels &amp; button text</span><span class="tag">UI controls</span><span class="tag">Selection fields</span><span class="tag">Sections</span></div>
+                   <ul>
+                     <li>Is every control labelled, with the correct case — Title Case for headers and sentence case for other labels?</li>
+                     <li>Are you using OK/Cancel or Close correctly, with at most one primary button?</li>
+                     <li>Does every selection field have a header and a prompt?</li>
+                     <li>Are critical controls kept out of collapsible sections?</li>
+                   </ul>`,
             media: [{ src: IMG + "design-system-checklist.png", alt: "UI Design Quick Checklist", caption: "Do's and don'ts per category, linked to the detailed guidelines." }],
           },
         ],
+        validate: {
+          html: `<ul>
+                   <li><strong>UX team reviews</strong> — every guideline was reviewed by fellow designers before publishing.</li>
+                   <li><strong>PD and developer reviews</strong> — checked that values and behaviours could be built consistently across apps.</li>
+                   <li><strong>Tried on real specs</strong> — new feature specs were checked against the guidelines and checklist, and the gaps they exposed fed back into the pages.</li>
+                 </ul>`,
+        },
+        impact: {
+          html: `<ul>
+                   <li><strong>Consistency across xApps</strong> — the same toolbar, control or message looks and behaves the same everywhere.</li>
+                   <li><strong>Better specs, less rework</strong> — the checklist catches missing labels, states and wording before development starts.</li>
+                   <li><strong>Faster decisions</strong> — designers, PD and developers settle questions with a link instead of a meeting.</li>
+                   <li><strong>Ready for touch</strong> — components define touch sizes from the start.</li>
+                   <li><strong>Fewer UX issues downstream</strong> — clearer rules target the issue groups seen most often in the IR data.</li>
+                 </ul>
+                 <p><strong>What I learned:</strong> a design system is a product with its own users. The most valuable addition wasn't a new component — it was the checklist that brought the guidelines into people's everyday workflow.</p>`,
+        },
       },
     },
     {
       id: "ux-ir-tracking",
       group: "solidworks",
       category: "UX excellence",
-      title: "UX IR Tracking Dashboard",
-      summary: "A data-driven UX quality dashboard that tracks and categorises hundreds of UX issues on 3DDashboard.",
+      title: "Making UX Quality Measurable: the UX IR Tracking Dashboard",
+      short: "UX IR Tracking Dashboard",
+      summary: "Finding the UX/UI issues hidden among 1,900+ incident reports, and a dashboard to track, target and reduce them across xApps.",
       cover: IMG + "ux-ir-terms.png",
-      meta: { Role: "UX Designer", Product: "3DDashboard", Team: "UX, QA managers, PD", Tools: "3DEXPERIENCE dashboards, datagrids, charts" },
+      meta: { Role: "UX Designer", Product: "3DDashboard", Team: "UX, QA managers, PD", Tools: "SAP BI Launch Pad, 3DDashboard datagrids and charts" },
       steps: {
+        overview: {
+          html: `<p>I was asked to answer a simple question with no easy answer: <strong>how many of the issues reported against the xApps are really UX/UI issues — and where are they?</strong></p>
+                 <p>I gathered every recorded incident report (IR), filtered out the ones related to UX/UI using a terminology I defined, and built a <strong>UX IR Tracking Dashboard</strong> that shows which disciplines and areas have the most issues, who owns them and whether the count is going down.</p>
+                 <div class="stat-row">
+                   <div class="stat"><strong>1,900+</strong><span>Incident reports analysed</span></div>
+                   <div class="stat"><strong>30</strong><span>UX/UI filter terms</span></div>
+                   <div class="stat"><strong>6</strong><span>UX disciplines</span></div>
+                   <div class="stat"><strong>320+</strong><span>Issue tasks tracked by owner</span></div>
+                 </div>`,
+        },
         problem: {
-          html: `<p>UX issues were spread across hundreds of IRs with no shared way to find, categorise or follow them. Stakeholders (UX and PD) had no clear view of the UX quality landscape.</p>`,
+          html: `<p>UX/UI issues were spread across a large pool of incident reports from every xApp, mixed in with crashes, performance problems and functional bugs. Nothing marked an issue as UX-related, so:</p>
+                 <ul>
+                   <li>The team couldn't say <strong>how many UX/UI issues</strong> existed, or whether that number was growing or shrinking.</li>
+                   <li>No one could see <strong>which areas of UX</strong> — visual, interaction, content — produced the most problems.</li>
+                   <li>Ownership was unclear: UX issues sat with developers, PD and QA as well as with the UX team.</li>
+                   <li>Without data, <strong>resolution couldn't be prioritised</strong> or planned into releases.</li>
+                 </ul>
+                 <blockquote><strong>How might we</strong> make UX quality visible and measurable, so the team can target the areas with the most issues and track the count down?</blockquote>`,
         },
         research: {
-          html: `<p>Collaborated with QA managers to understand their existing issue-management methodologies, so UX-specific tracking could align with overall QA workflows and improve visibility and traceability.</p>`,
+          html: `<ul>
+                   <li><strong>Gathering the data</strong> — used <strong>SAP BI Launch Pad</strong> to capture all issues recorded across the xApps, with their state, discipline, app and owner.</li>
+                   <li><strong>Reading the language of issues</strong> — went through issue titles and descriptions to learn how testers, developers and customers describe UX problems in their own words ("not visible", "misaligned", "no feedback", "tooltip missing").</li>
+                   <li><strong>Working with QA managers</strong> — understood their existing issue-management methods, so UX tracking would align with QA workflows rather than create a parallel process.</li>
+                 </ul>`,
+        },
+        define: [
+          {
+            html: `<p>From that language, I defined a <strong>UX/UI terminology</strong>: filter terms that flag an issue as UX-related, each grouped into a discipline. This turned free text into data the team could filter and count.</p>
+                   <p>The first insight was immediate: <strong>half of all UX/UI matches were visual and layout issues</strong>, while content issues were rare.</p>
+                   <div class="treemap" role="img" aria-label="Treemap of UX/UI term matches by discipline: visual and layout 50.2%, general UX 21%, interaction and navigation 13%, feedback 12.3%, content and language 3.5%">
+                     <div class="tm-tile" style="--tone:#e0506e"><strong>50.2%</strong><b>Visual and layout</b><small>606 matches</small><div class="tm-terms"><span>align</span><span>appear</span><span>color</span><span>display</span><span>font</span><span>icon</span><span>highlight</span><span>visible</span></div></div>
+                     <div class="tm-col">
+                       <div class="tm-tile" style="--tone:#0f3d5e;flex:21"><strong>21.0%</strong><b>General UX</b><small>254 matches</small><div class="tm-terms"><span>lag</span><span>response</span><span>consistent</span></div></div>
+                       <div class="tm-row" style="flex:25.3">
+                         <div class="tm-tile" style="--tone:#2a95c9;flex:13"><strong>13.0%</strong><b>Interaction and navigation</b><small>157 matches</small><div class="tm-terms"><span>click</span><span>button</span><span>hover</span><span>scroll</span><span>select</span><span>touch</span><span>link</span></div></div>
+                         <div class="tm-tile" style="--tone:#5b4bd6;flex:12.3"><strong>12.3%</strong><b>Feedback</b><small>148 matches</small><div class="tm-terms"><span>error</span><span>warning</span><span>feedback</span></div></div>
+                       </div>
+                       <div class="tm-tile tm-slim" style="--tone:#f2b843;flex:3.5"><strong>3.5%</strong><b>Content and language</b><div class="tm-terms"><span>label</span><span>text</span><span>tooltip</span><span>message</span></div></div>
+                     </div>
+                   </div>
+                   <div class="tm-tile tm-wide" style="--tone:#2e9d57"><b>Usability and accessibility</b><small>Also tracked</small><div class="tm-terms"><span>default</span><span>confirmation</span><span>missing</span><span>incorrect</span></div></div>
+                   <p class="msg-note">Tile area = share of UX/UI term matches. Chips are the filter terms in each discipline.</p>`,
+          },
+          {
+            html: `<h4>Goals for the dashboard</h4>
+                 <ul>
+                   <li><strong>Track</strong> all UX/UI issues across xApps in one place.</li>
+                   <li><strong>Reveal hotspots</strong> — the disciplines, terms and apps with the most issues.</li>
+                   <li><strong>Show ownership</strong> — how many UX-relevant issues sit with each UX team member and with other teams.</li>
+                   <li><strong>Reduce the count</strong>, and show the trend of closed versus open issues over time.</li>
+                 </ul>`,
+          },
+        ],
+        ideate: {
+          html: `<p>I designed the data flow and the dashboard structure together, so each tab answers one question:</p>
+                 <div class="flow-steps">
+                   <div class="flow-step"><i>01</i><b>Capture</b><span>All recorded issues from SAP BI Launch Pad</span></div>
+                   <div class="flow-step"><i>02</i><b>Filter</b><span>Match UX/UI terms to flag UX-relevant issues</span></div>
+                   <div class="flow-step"><i>03</i><b>Categorise</b><span>Group terms into disciplines</span></div>
+                   <div class="flow-step"><i>04</i><b>Visualise</b><span>Charts and datagrids on 3DDashboard</span></div>
+                   <div class="flow-step"><i>05</i><b>Act</b><span>Target hotspots and track the count down</span></div>
+                 </div>
+                 <ul>
+                   <li><strong>Overview</strong> — the overall picture of UX/UI issues.</li>
+                   <li><strong>Discipline</strong> — issues by app and area.</li>
+                   <li><strong>UX/UI Terms Count</strong> — which terms and categories appear most, and in which state.</li>
+                   <li><strong>Closed and Unclosed Trend</strong> — is the count going down?</li>
+                   <li><strong>IR Task Owner</strong> — who owns UX issues, per team and per UX team member.</li>
+                 </ul>`,
+        },
+        design: {
+          html: `<p>Each view pairs a <strong>chart for the pattern</strong> with a <strong>filterable datagrid for the detail</strong>, so a manager can spot a hotspot and a designer can open the exact issues behind it.</p>
+                 <ul>
+                   <li><strong>Category share</strong> — a pie of UX/UI categories shows at a glance where issues concentrate.</li>
+                   <li><strong>Terms by state</strong> — stacked bars per term show both volume and progress (opened, technical analysis, final validation).</li>
+                   <li><strong>Owner views</strong> — counts per UX team member and per team (UX, Dev, PD, QA), with colour-coded rows in the task list.</li>
+                   <li><strong>Filters everywhere</strong> — by UX term, UX/not UX and owner, so each stakeholder sees their slice.</li>
+                 </ul>`,
+          media: [
+            { src: IMG + "ux-ir-terms.png", alt: "UX/UI Terms Count dashboard", caption: "UX/UI Terms Count — category share, terms by state and the filtered issue list.", wide: true },
+          ],
+        },
+        validate: {
+          html: `<ul>
+                   <li><strong>Spot-checking the filter</strong> — sampled flagged and unflagged issues to confirm the terms caught real UX problems, then refined ambiguous terms.</li>
+                   <li><strong>Reviews with QA managers and the UX team</strong> — confirmed the categories made sense, and that the owner views matched how work is assigned.</li>
+                   <li><strong>Iterating on the views</strong> — adjusted charts and filters based on the questions stakeholders actually asked of the data.</li>
+                 </ul>`,
         },
         solution: {
-          html: `<p>Designed and implemented a UX/UI Quality Dashboard that tracks, categorises and visualises the status of issues using standardised UX/UI terminology, and lets stakeholders filter IRs relevant to the user experience.</p>`,
+          html: `<p>The UX IR Tracking Dashboard on 3DDashboard gives UX, PD and QA <strong>one shared view of UX quality</strong> across the xApps — what the issues are, where they concentrate, who owns them and how the count is trending.</p>
+                 <h4>What the data showed</h4>
+                 <p>Share of UX/UI term matches by category, from the terms analysis:</p>
+                 <div class="share-bars">
+                   <div class="share-bar" style="--tone:#e0506e;--w:50.2%"><span>Visual and layout</span><div class="track"><div class="fill"></div></div><b>50.2%</b></div>
+                   <div class="share-bar" style="--tone:#0f3d5e;--w:21%"><span>General UX</span><div class="track"><div class="fill"></div></div><b>21.0%</b></div>
+                   <div class="share-bar" style="--tone:#2a95c9;--w:13%"><span>Interaction</span><div class="track"><div class="fill"></div></div><b>13.0%</b></div>
+                   <div class="share-bar" style="--tone:#5b4bd6;--w:12.3%"><span>Feedback</span><div class="track"><div class="fill"></div></div><b>12.3%</b></div>
+                   <div class="share-bar" style="--tone:#f2b843;--w:3.5%"><span>Content</span><div class="track"><div class="fill"></div></div><b>3.5%</b></div>
+                 </div>
+                 <p>Half of all matches were visual and layout issues — a clear signal of where guidelines and fixes would pay off most.</p>`,
           media: [
-            { src: IMG + "ux-ir-terms.png", alt: "UX/UI Terms Count dashboard", caption: "UX/UI Terms Count — issues categorised by standardised terminology and tracked by state across 1,900+ IRs.", wide: true },
-            { src: IMG + "ux-ir-dashboard.png", alt: "IR Task Owner dashboard", caption: "IR Task Owner — who owns each UX issue across UX, Dev, PD and QA.", wide: true },
+            { src: IMG + "ux-ir-dashboard.png", alt: "IR Task Owner dashboard", caption: "IR Task Owner — UX-relevant issues per UX team member, and the split across UX, Dev, PD and QA.", wide: true },
           ],
         },
         impact: {
-          html: `<p>Drafted a UX issue prioritisation framework to bring these issues into FD planning — positioning the team for smoother implementation once cross-functional alignment is secured.</p>`,
+          html: `<ul>
+                   <li><strong>UX quality became measurable</strong> — a baseline count of UX/UI issues, and a trend the team can track down.</li>
+                   <li><strong>Targeted resolution</strong> — knowing which disciplines and terms had the most issues let the team focus effort where it mattered, starting with visual and layout.</li>
+                   <li><strong>Clear ownership</strong> — each UX team member could see their UX-relevant issues, and cross-team ownership became visible.</li>
+                   <li><strong>Input for the design system</strong> — hotspots pointed to guidelines worth writing or updating.</li>
+                   <li><strong>A path into planning</strong> — I drafted a UX issue prioritisation framework to bring these issues into release planning.</li>
+                 </ul>
+                 <p><strong>What I learned:</strong> UX quality gets attention once it has a number. Defining a shared vocabulary for UX problems was the real breakthrough — the dashboard just made it visible.</p>`,
         },
       },
     },
