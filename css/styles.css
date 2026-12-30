@@ -435,6 +435,37 @@ p { margin: 0; }
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-style: italic; color: var(--ink);
 }
 .cs-block a:not(.btn) { color: var(--coral); font-weight: 600; }
+.cs-block * + h4 { margin-top: 1.75rem; }
+
+.msg-legend { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.msg-tag { font-size: .8rem; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; }
+.msg-tag.what, .msg-card .what { background: #fde2e8; }
+.msg-tag.why, .msg-card .why { background: #dcf3e4; }
+.msg-tag.fix, .msg-card .fix { background: #ddeefa; }
+.msg-tag.what { color: #a02336; }
+.msg-tag.why { color: #1d6a3a; }
+.msg-tag.fix { color: #1a5f82; }
+.msg-anatomy { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.msg-card {
+  --tone: #2a95c9; position: relative; padding: 1.1rem 1.1rem 1rem; background: var(--paper); border: 1px solid var(--line);
+  border-top: 4px solid var(--tone); border-radius: var(--radius-sm); box-shadow: var(--shadow); color: var(--ink); font-size: .92rem;
+}
+.msg-card.error { --tone: #d93a4f; }
+.msg-card.warning { --tone: #e2a412; }
+.msg-card.success { --tone: #2e9d57; }
+.msg-type { display: block; margin-bottom: .6rem; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tone); }
+.msg-head { display: flex; align-items: center; gap: .6rem; }
+.msg-icon {
+  flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--tone); color: #fff; font-weight: 800; font-size: .85rem;
+}
+.msg-card.warning .msg-icon { border-radius: 6px; }
+.msg-head strong { flex: 1; padding: .1rem .35rem; border-radius: 6px; }
+.msg-close { color: var(--muted); font-size: 1.2rem; line-height: 1; }
+.msg-card p { margin: .6rem 0 0 2.1rem; line-height: 1.7; }
+.msg-card p span { padding: .1rem .35rem; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.msg-note { margin-top: .6rem; font-size: .8rem; font-style: italic; }
+@media (max-width: 640px) { .msg-anatomy { grid-template-columns: 1fr; } }
 .video-embed { margin-top: 1.25rem; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; background: var(--navy-deep); box-shadow: var(--shadow); }
 .video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
 .cs-media-grid { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }

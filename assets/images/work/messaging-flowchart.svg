@@ -1,0 +1,151 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 1160" width="1780" height="1160" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="yes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e9d57"/></marker>
+    <marker id="no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e0506e"/></marker>
+    <style>
+      .lane { fill: #f4efe6; stroke: #e7e1d7; stroke-width: 2; }
+      .lane-title { font-size: 24px; font-weight: 700; fill: #0a2a42; letter-spacing: .04em; }
+      .lane-sub { font-size: 16px; fill: #6b6b6b; font-style: italic; }
+      .stage { font-size: 15px; fill: #0f3d5e; font-weight: 600; }
+      .dec { fill: #ffffff; stroke: #0f3d5e; stroke-width: 2; }
+      .dec-t { font-size: 14px; fill: #0a2a42; text-anchor: middle; font-weight: 600; }
+      .box-t { font-size: 16px; text-anchor: middle; font-weight: 700; }
+      .yes { stroke: #2e9d57; stroke-width: 2.5; fill: none; marker-end: url(#yes); }
+      .no { stroke: #e0506e; stroke-width: 2.5; fill: none; marker-end: url(#no); }
+      .ly { font-size: 15px; font-weight: 700; fill: #2e9d57; }
+      .ln { font-size: 15px; font-weight: 700; fill: #e0506e; }
+      .err { fill: #fde8ea; stroke: #d93a4f; stroke-width: 2; }  .err-t { fill: #a02336; }
+      .warn { fill: #fff4d6; stroke: #e2a412; stroke-width: 2; } .warn-t { fill: #8a6200; }
+      .info { fill: #e3f3fb; stroke: #2a95c9; stroke-width: 2; } .info-t { fill: #1a5f82; }
+      .dlg { fill: #ebe7fd; stroke: #5b4bd6; stroke-width: 2; }  .dlg-t { fill: #3b2fa0; }
+      .load { fill: #e4f6ea; stroke: #2e9d57; stroke-width: 2; } .load-t { fill: #1d6a3a; }
+      .none { fill: #ffffff; stroke: #b8b2a7; stroke-width: 2; stroke-dasharray: 6 5; } .none-t { fill: #6b6b6b; }
+      .legend { font-size: 16px; fill: #333; }
+    </style>
+  </defs>
+
+  <rect width="1780" height="1160" fill="#fbf6ee"/>
+
+  <!-- Lanes -->
+  <rect class="lane" x="680" y="20" width="1085" height="490" rx="18"/>
+  <text class="lane-title" x="705" y="56">COMMAND LEVEL</text>
+  <text class="lane-sub" x="1010" y="56">The user is working inside a command (Extrude, Fillet, Revolve…)</text>
+  <text class="stage" x="800" y="104" text-anchor="middle">1 · Starting the command</text>
+  <text class="stage" x="1040" y="104" text-anchor="middle">2 · Inside the command</text>
+  <text class="stage" x="1390" y="104" text-anchor="middle">3 · After confirming (OK)</text>
+
+  <rect class="lane" x="680" y="530" width="1085" height="270" rx="18"/>
+  <text class="lane-title" x="705" y="564">NOT COMMAND LEVEL</text>
+  <text class="lane-sub" x="1010" y="564">Direct actions on the model — delete, drag, edit in the tree</text>
+
+  <rect class="lane" x="680" y="820" width="1085" height="270" rx="18"/>
+  <text class="lane-title" x="705" y="854">PLATFORM GENERATED</text>
+  <text class="lane-sub" x="1010" y="854">System activity — save, load, switching apps, solving geometry</text>
+
+  <!-- Entry -->
+  <rect x="20" y="135" width="180" height="70" rx="12" fill="#0f3d5e"/>
+  <text x="110" y="165" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">User opens or</text>
+  <text x="110" y="185" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">edits a model</text>
+  <path d="M200 170 H248" stroke="#0f3d5e" stroke-width="2.5" marker-end="url(#yes)"/>
+
+  <polygon class="dec" points="330,110 410,170 330,230 250,170"/>
+  <text class="dec-t" x="330" y="165">Started by</text><text class="dec-t" x="330" y="182">the user?</text>
+  <path class="yes" d="M410 170 H478"/><text class="ly" x="430" y="160">Yes</text>
+
+  <polygon class="dec" points="560,110 640,170 560,230 480,170"/>
+  <text class="dec-t" x="560" y="165">Is a command</text><text class="dec-t" x="560" y="182">active?</text>
+  <path class="yes" d="M640 170 H718"/><text class="ly" x="660" y="160">Yes</text>
+  <path class="no" d="M560 230 V640 H718"/><text class="ln" x="572" y="262">No</text>
+  <path class="no" d="M330 230 V930 H718"/><text class="ln" x="342" y="262">No</text>
+
+  <!-- Command level -->
+  <polygon class="dec" points="800,110 880,170 800,230 720,170"/>
+  <text class="dec-t" x="800" y="156">Prerequisites</text><text class="dec-t" x="800" y="173">in place to</text><text class="dec-t" x="800" y="190">start?</text>
+  <path class="yes" d="M880 170 H958"/><text class="ly" x="900" y="160">Yes</text>
+  <path class="no" d="M800 230 V304"/><text class="ln" x="810" y="270">No</text>
+  <rect class="info" x="725" y="306" width="150" height="48" rx="10"/><text class="box-t info-t" x="800" y="335">Information</text>
+
+  <polygon class="dec" points="1040,110 1120,170 1040,230 960,170"/>
+  <text class="dec-t" x="1040" y="156">Inputs valid</text><text class="dec-t" x="1040" y="173">and preview</text><text class="dec-t" x="1040" y="190">available?</text>
+  <path class="yes" d="M1120 170 H1198"/><text class="ly" x="1140" y="160">Yes</text>
+  <path class="no" d="M1040 230 V304"/><text class="ln" x="1050" y="270">No</text>
+  <rect class="warn" x="965" y="306" width="150" height="48" rx="10"/><text class="box-t warn-t" x="1040" y="335">Warning</text>
+
+  <polygon class="dec" points="1280,110 1360,170 1280,230 1200,170"/>
+  <text class="dec-t" x="1280" y="165">Output as</text><text class="dec-t" x="1280" y="182">expected?</text>
+  <path class="yes" d="M1360 170 H1418"/><text class="ly" x="1374" y="160">Yes</text>
+  <path class="no" d="M1280 230 V268"/><text class="ln" x="1290" y="254">No</text>
+
+  <polygon class="dec" points="1280,270 1360,330 1280,390 1200,330"/>
+  <text class="dec-t" x="1280" y="325">Partially</text><text class="dec-t" x="1280" y="342">successful?</text>
+  <path class="yes" d="M1200 330 H1117"/><text class="ly" x="1140" y="320">Yes</text>
+  <path class="no" d="M1280 390 V424"/><text class="ln" x="1290" y="412">No</text>
+  <rect class="err" x="1205" y="426" width="150" height="48" rx="10"/><text class="box-t err-t" x="1280" y="455">Error</text>
+
+  <polygon class="dec" points="1500,110 1580,170 1500,230 1420,170"/>
+  <text class="dec-t" x="1500" y="156">Conflicts with</text><text class="dec-t" x="1500" y="173">existing</text><text class="dec-t" x="1500" y="190">geometry?</text>
+  <path class="yes" d="M1500 230 V304"/><text class="ly" x="1510" y="270">Yes</text>
+  <rect class="err" x="1410" y="306" width="180" height="58" rx="10"/><text class="box-t err-t" x="1500" y="331">Error +</text><text class="box-t err-t" x="1500" y="350">Error Manager</text>
+  <path class="no" d="M1580 170 H1618"/><text class="ln" x="1586" y="160">No</text>
+  <rect class="none" x="1620" y="146" width="135" height="48" rx="10"/><text class="box-t none-t" x="1687" y="166">Info or</text><text class="box-t none-t" x="1687" y="184">no message</text>
+
+  <!-- Not command level -->
+  <polygon class="dec" points="800,580 880,640 800,700 720,640"/>
+  <text class="dec-t" x="800" y="626">Affects</text><text class="dec-t" x="800" y="643">geometry or</text><text class="dec-t" x="800" y="660">attributes?</text>
+  <path class="yes" d="M880 640 H958"/><text class="ly" x="900" y="630">Yes</text>
+  <path class="no" d="M800 700 V721"/><text class="ln" x="810" y="716">No</text>
+  <rect class="none" x="725" y="723" width="150" height="44" rx="10"/><text class="box-t none-t" x="800" y="750">No message</text>
+
+  <polygon class="dec" points="1040,580 1120,640 1040,700 960,640"/>
+  <text class="dec-t" x="1040" y="626">Immediate</text><text class="dec-t" x="1040" y="643">action</text><text class="dec-t" x="1040" y="660">needed?</text>
+  <path class="no" d="M1120 640 H1198"/><text class="ln" x="1144" y="630">No</text>
+  <path class="yes" d="M1040 700 V721"/><text class="ly" x="1050" y="716">Yes</text>
+  <rect class="dlg" x="965" y="723" width="150" height="44" rx="10"/><text class="box-t dlg-t" x="1040" y="750">Dialog prompt</text>
+
+  <polygon class="dec" points="1280,580 1360,640 1280,700 1200,640"/>
+  <text class="dec-t" x="1280" y="626">Conflict with</text><text class="dec-t" x="1280" y="643">existing</text><text class="dec-t" x="1280" y="660">geometry?</text>
+  <path class="no" d="M1360 640 H1418"/><text class="ln" x="1378" y="630">No</text>
+  <path class="yes" d="M1280 700 V721"/><text class="ly" x="1290" y="716">Yes</text>
+  <rect class="err" x="1205" y="723" width="150" height="44" rx="10"/><text class="box-t err-t" x="1280" y="750">Error</text>
+
+  <polygon class="dec" points="1500,580 1580,640 1500,700 1420,640"/>
+  <text class="dec-t" x="1500" y="626">Worth</text><text class="dec-t" x="1500" y="643">telling the</text><text class="dec-t" x="1500" y="660">user?</text>
+  <path class="no" d="M1580 640 H1618"/><text class="ln" x="1586" y="630">No</text>
+  <path class="yes" d="M1500 700 V721"/><text class="ly" x="1510" y="716">Yes</text>
+  <rect class="info" x="1425" y="723" width="150" height="44" rx="10"/><text class="box-t info-t" x="1500" y="750">Information</text>
+  <rect class="none" x="1620" y="618" width="135" height="44" rx="10"/><text class="box-t none-t" x="1687" y="645">No message</text>
+
+  <!-- Platform generated -->
+  <polygon class="dec" points="800,870 880,930 800,990 720,930"/>
+  <text class="dec-t" x="800" y="916">Does the user</text><text class="dec-t" x="800" y="933">need to know</text><text class="dec-t" x="800" y="950">the status?</text>
+  <path class="yes" d="M880 930 H958"/><text class="ly" x="900" y="920">Yes</text>
+  <path class="no" d="M800 990 V1011"/><text class="ln" x="810" y="1006">No</text>
+  <rect class="none" x="725" y="1013" width="150" height="44" rx="10"/><text class="box-t none-t" x="800" y="1040">No message</text>
+
+  <polygon class="dec" points="1040,870 1120,930 1040,990 960,930"/>
+  <text class="dec-t" x="1040" y="925">Process still</text><text class="dec-t" x="1040" y="942">running?</text>
+  <path class="yes" d="M1120 930 H1203"/><text class="ly" x="1140" y="920">Yes</text>
+  <path class="no" d="M1040 990 V1011"/><text class="ln" x="1050" y="1006">No</text>
+  <rect class="info" x="965" y="1013" width="150" height="44" rx="10"/><text class="box-t info-t" x="1040" y="1040">Information</text>
+
+  <rect class="load" x="1205" y="906" width="150" height="48" rx="10"/><text class="box-t load-t" x="1280" y="935">Loader</text>
+  <path class="yes" d="M1355 930 H1418" style="stroke:#0f3d5e" marker-end="url(#yes)"/>
+
+  <polygon class="dec" points="1500,870 1580,930 1500,990 1420,930"/>
+  <text class="dec-t" x="1500" y="916">Result or</text><text class="dec-t" x="1500" y="933">status</text><text class="dec-t" x="1500" y="950">available?</text>
+  <path class="yes" d="M1500 990 V1011"/><text class="ly" x="1510" y="1006">Yes</text>
+  <rect class="info" x="1400" y="1013" width="200" height="58" rx="10"/><text class="box-t info-t" x="1500" y="1038">Information</text><text class="box-t info-t" x="1500" y="1057">with action (CTA)</text>
+  <path class="no" d="M1580 930 H1618"/><text class="ln" x="1586" y="920">No</text>
+  <rect class="none" x="1620" y="906" width="135" height="48" rx="10"/><text class="box-t none-t" x="1687" y="926">Info or</text><text class="box-t none-t" x="1687" y="944">no message</text>
+
+  <!-- Legend -->
+  <g transform="translate(20 1112)">
+    <rect class="err" width="22" height="22" rx="5"/><text class="legend" x="32" y="16">Error — action blocked, needs a response</text>
+    <rect class="warn" x="370" width="22" height="22" rx="5"/><text class="legend" x="402" y="16">Warning — may cause problems</text>
+    <rect class="info" x="650" width="22" height="22" rx="5"/><text class="legend" x="682" y="16">Information — feedback or guidance</text>
+    <rect class="dlg" x="980" width="22" height="22" rx="5"/><text class="legend" x="1012" y="16">Dialog — decide now</text>
+    <rect class="none" x="1190" width="22" height="22" rx="5"/><text class="legend" x="1222" y="16">No message</text>
+    <path d="M1340 11 H1380" stroke="#2e9d57" stroke-width="2.5" marker-end="url(#yes)"/><text class="legend" x="1388" y="16">Yes</text>
+    <path d="M1440 11 H1480" stroke="#e0506e" stroke-width="2.5" marker-end="url(#no)"/><text class="legend" x="1488" y="16">No</text>
+  </g>
+</svg>

@@ -258,20 +258,123 @@ window.PORTFOLIO = (() => {
       id: "messaging",
       group: "solidworks",
       category: "Portfolio project",
-      title: "Messaging",
-      summary: "Researching where messages should appear and updating the messaging guidelines across xApps.",
-      meta: { Role: "UX Designer", Product: "xDesign, xDrawings", Team: "UX, PD, Dev", Tools: "Figma, usability testing" },
+      title: "Bringing Order to Messaging Across xApps",
+      short: "Messaging",
+      summary: "A decision framework and content guidelines for when to show an error, warning or information message — and what it should say.",
+      cover: IMG + "messaging-flowchart.svg",
+      meta: { Role: "UX Designer", Product: "SOLIDWORKS xApps — xDesign, xDrawings and more", Team: "UX, PD, Dev, Doc", Tools: "Flowcharts, usability testing, design system" },
       steps: {
         overview: {
-          html: `<p>Part of driving UX excellence in all xApps for my designed areas. The work had two parts:</p>
-                 <ul><li>Research for messaging location.</li><li>Update messaging guidelines in the design system.</li></ul>`,
+          html: `<p>Every message an application shows — an error, a warning, a hint — is a small conversation with the user. Across the SOLIDWORKS xApps, those conversations had grown without a plan.</p>
+                 <p>As part of driving UX excellence across the xApps, I spent months <strong>auditing every place messages appeared</strong>, finding the patterns behind them and turning them into a <strong>decision framework</strong> and <strong>content guidelines</strong> in the design system — so every team knows <em>when</em> to show a message, <em>which type</em> to use and <em>what</em> it should say.</p>`,
+        },
+        problem: {
+          html: `<p>Messaging across the xApps was <strong>inconsistent and hard to understand</strong>. With no defined guidelines, every developer wrote messages their own way:</p>
+                 <ul>
+                   <li><strong>Random message types</strong> — the same situation raised an error in one app and a warning or information message in another.</li>
+                   <li><strong>Jargon and expert language</strong> — internal or technical terms only specialists could decode.</li>
+                   <li><strong>Mixed content</strong> — titles that didn't say what happened, and no explanation of why it happened or how to fix it.</li>
+                   <li><strong>No rules for placement or timing</strong> — messages appeared in different places, sometimes covering the model, sometimes not at all.</li>
+                 </ul>
+                 <p>The result: users couldn't tell how serious a message was, didn't know how to recover, and learned to dismiss messages without reading them.</p>
+                 <blockquote><strong>How might we</strong> give every team a clear, shared way to decide when a message is needed, which type it should be and what it must say?</blockquote>`,
+        },
+        research: [
+          {
+            html: `<h4>Auditing messages across the applications</h4>
+                   <p>I worked for months collecting <strong>every location across the applications where messages were displayed</strong> — inside commands, during direct edits in the model and tree, and from platform activity like saving, loading and switching apps.</p>
+                   <ul>
+                     <li>Catalogued each message with its trigger, type, wording and where it appeared on screen.</li>
+                     <li>Grouped them by <strong>pattern of occurrence</strong> — when in the workflow they appeared and what the user was doing at that moment.</li>
+                     <li>Flagged mismatches: wrong type for the severity, missing explanation, missing next step, unclear wording.</li>
+                   </ul>`,
+          },
+          {
+            html: `<h4>Usability testing</h4>
+                   <p>Alongside the audit, I ran usability tests with moderator guides and task sheets focused on how users <strong>notice, read and act on messages</strong>. Findings were compiled per participant and prioritised into the top usability issues shared with the whole UX team.</p>`,
+            media: [
+              { src: IMG + "usability-findings.png", alt: "Findings table with usability issues, quotes and recommendations per participant", caption: "Findings per participant — issues, quotes and recommendations." },
+              { src: IMG + "usability-top5-issues.png", alt: "Top 5 usability issues for messaging with categories, suggestions and comments", caption: "Top 5 usability issues: message location, content, error manager, indicators and help." },
+            ],
+          },
+        ],
+        define: {
+          html: `<h4>Key insights</h4>
+                 <ul>
+                   <li><strong>Where a message appears matters as much as what it says.</strong> Messages should sit close to the point of action without covering the model.</li>
+                   <li><strong>Titles must convey the issue.</strong> Users read the title and little else — it has to say what happened in plain words.</li>
+                   <li><strong>Users want one place for messages.</strong> Scattered messages are easy to miss and impossible to come back to.</li>
+                   <li><strong>Closing a message shouldn't erase it.</strong> Once an error was dismissed, there was no indication that a problem still existed.</li>
+                   <li><strong>Messages can be more than text.</strong> A link to help, a highlight in the model or an action button often explains better than a sentence.</li>
+                 </ul>
+                 <h4>Design principles</h4>
+                 <ul>
+                   <li><strong>Type follows severity.</strong> Error, warning and information each mean one thing, everywhere.</li>
+                   <li><strong>Context decides.</strong> Whether the user is in a command, editing directly or waiting on the platform changes what they need to hear.</li>
+                   <li><strong>Every message answers three questions</strong> — what happened, why it happened and how to fix it.</li>
+                   <li><strong>Silence is a valid choice.</strong> If the user doesn't need to act or know, don't interrupt them.</li>
+                 </ul>`,
+        },
+        ideate: {
+          html: `<p>From the patterns in the audit, I built a <strong>large decision flowchart</strong> that any designer or developer can walk through to decide which message to show. It splits messaging into three levels:</p>
+                 <ul>
+                   <li><strong>Command level</strong> — while the user works in a command: missing prerequisites when starting it, invalid inputs while inside it, and the outcome after confirming (success, partial success, failure or a conflict with existing geometry).</li>
+                   <li><strong>Not command level</strong> — direct actions on the model, like deleting or dragging: does it affect geometry, does it need an immediate decision, does it cause a conflict?</li>
+                   <li><strong>Platform generated</strong> — system activity like saving, loading, switching apps or solving geometry: does the user need the status, is it still running, is there a result to act on?</li>
+                 </ul>
+                 <p>The chart below is a simplified version I redrew for this portfolio.</p>`,
+          media: [
+            { src: IMG + "messaging-flowchart.svg", alt: "Decision flowchart with three lanes — command level, not command level and platform generated — ending in error, warning, information, dialog, loader or no message", caption: "Simplified decision flow: which message to show, for command-level, non-command and platform-generated situations.", wide: true },
+          ],
+        },
+        design: {
+          html: `<p>Next I defined the <strong>anatomy of each message type</strong>, so content is consistent no matter who writes it. Errors and warnings answer what happened, why, and how to fix it; information messages guide the next step; success messages confirm what completed.</p>
+                 <div class="msg-legend"><span class="msg-tag what">What happened</span><span class="msg-tag why">Why it happened</span><span class="msg-tag fix">How to fix it</span></div>
+                 <div class="msg-anatomy">
+                   <div class="msg-card error"><span class="msg-type">Error</span><div class="msg-head"><span class="msg-icon">!</span><strong class="what">Revolve has no axis</strong><span class="msg-close">×</span></div><p><span class="why">The line used as the axis was deleted.</span> <span class="fix">Select a line or edge to use as the new axis.</span></p></div>
+                   <div class="msg-card warning"><span class="msg-type">Warning</span><div class="msg-head"><span class="msg-icon">!</span><strong class="what">Chamfer skipped on 2 edges</strong><span class="msg-close">×</span></div><p><span class="why">The distance is longer than those edges.</span> <span class="fix">Enter a distance between 0.1 and 12 mm.</span></p></div>
+                   <div class="msg-card info"><span class="msg-type">Information</span><div class="msg-head"><span class="msg-icon">i</span><strong class="what">Select a plane to start</strong><span class="msg-close">×</span></div><p><span class="why">A sketch needs a flat face or plane.</span> <span class="fix">Pick a plane in the graphics area.</span></p></div>
+                   <div class="msg-card success"><span class="msg-type">Success</span><div class="msg-head"><span class="msg-icon">✓</span><strong class="what">Bracket saved</strong><span class="msg-close">×</span></div><p><span class="why">Revision B is now in your collaborative space.</span></p></div>
+                 </div>
+                 <p class="msg-note">Illustrative examples written for this portfolio.</p>
+                 <h4>Content rules</h4>
+                 <ul>
+                   <li><strong>Plain language</strong> — no internal terms, codes or jargon; name things the way the UI names them.</li>
+                   <li><strong>The title says what happened</strong>, in a short sentence-case phrase.</li>
+                   <li><strong>The body explains why and how to fix it</strong> — including valid ranges or the exact selection needed.</li>
+                   <li><strong>One message, one type</strong> — never mix an error with advice for an unrelated issue.</li>
+                   <li><strong>Placement</strong> — close to the point of action, never covering the model, with a persistent indicator until the problem is fixed.</li>
+                 </ul>`,
         },
         validate: {
-          html: `<p>Usability tests with moderator guides and task sheets focused on how users notice, read and act on messages. Findings were compiled per participant and prioritised into the top usability issues shared with the whole UX team.</p>`,
+          html: `<p>I validated the framework against the real messages collected in the audit and with the people who would use it every day:</p>
+                 <ul>
+                   <li><strong>Walkthroughs of existing messages</strong> — running audited messages through the flowchart to check that it reached a clear, consistent answer for each.</li>
+                   <li><strong>Reviews with product definition and development</strong> — making sure the levels and decisions matched how commands and platform activity actually work.</li>
+                   <li><strong>Usability findings as a checklist</strong> — each of the top issues (location, unclear titles, one place for messages, indicators after closing, more than text) mapped to a rule in the guidelines.</li>
+                 </ul>`,
+        },
+        solution: {
+          html: `<p>The result is a <strong>Messaging and Notifications guideline</strong> in the design system that gives every xApp team one shared approach:</p>
+                 <ul>
+                   <li><strong>A clear taxonomy</strong> — error, warning, information, success, dialog prompt, loader or no message.</li>
+                   <li><strong>Decision flowcharts</strong> for command-level, non-command and platform-generated situations.</li>
+                   <li><strong>Message anatomy</strong> — what happened, why, and how to fix it — with content and placement rules.</li>
+                 </ul>`,
           media: [
-            { src: IMG + "usability-findings.png", alt: "Findings table with usability issues, quotes and recommendations per participant", caption: "Findings per participant — issues, quotes and recommendations." },
-            { src: IMG + "usability-top5-issues.png", alt: "Top 5 usability issues for messaging with categories, suggestions and comments", caption: "Top 5 usability issues: message location, content, error manager, indicators and help." },
+            { src: IMG + "design-system-messaging.png", alt: "Messaging and Notifications guideline pages in the design system", caption: "Messaging and Notifications guidelines published in the design system.", wide: true },
           ],
+        },
+        impact: {
+          html: `<p>Messaging touches every workflow in every app, so a shared framework likely had a broad effect:</p>
+                 <ul>
+                   <li><strong>Consistency across xApps</strong> — the same situation produces the same type of message with the same structure.</li>
+                   <li><strong>Faster recovery</strong> — users learn what went wrong and how to fix it without searching help or contacting support.</li>
+                   <li><strong>Less guesswork for developers</strong> — a flowchart and content rules replace one-off decisions about message type and wording.</li>
+                   <li><strong>Fewer interruptions</strong> — "no message" became a deliberate choice, so the messages that do appear carry weight.</li>
+                   <li><strong>A foundation for future features</strong> — new commands start from the guidelines instead of inventing their own messaging.</li>
+                 </ul>
+                 <p><strong>What I learned:</strong> good messaging is a system, not a copywriting task. Deciding <em>when</em> to speak matters as much as choosing the words.</p>`,
         },
       },
     },

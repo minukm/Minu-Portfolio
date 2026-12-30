@@ -11,6 +11,15 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Back to top: #top is the sticky header, which never scrolls out of view, so scroll the window instead
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   // Mobile menu
   const setMenu = (open) => {
     navToggle.setAttribute("aria-expanded", String(open));
