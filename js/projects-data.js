@@ -156,8 +156,103 @@ window.PORTFOLIO = (() => {
       title: "Designing a Recovery Workflow for Lost References",
       short: "Lost References",
       summary: "Guiding users back to a working model when the geometry their features depend on goes missing.",
-      meta: { Role: "UX Designer", Product: "SOLIDWORKS xApps", Team: "PD, Dev, QA", Tools: "Figma" },
-      steps: {},
+      cover: IMG + "lost-refs-solution-1.png",
+      meta: { Role: "UX Designer", Product: "SOLIDWORKS xDesign", Team: "PD, Dev, QA", Tools: "Adobe XD, 3DEXPERIENCE", Shipped: "R2025x GA" },
+      steps: {
+        overview: {
+          html: `<p>Every feature in a parametric model — an extrude, a revolve, a sweep — is built on <strong>references</strong>: the sketches, faces, edges and bodies a user selected. In the feature dialog, each reference appears as a <strong>selection chip</strong>.</p>
+                 <p>When upstream geometry is edited or deleted, those references break. I designed the recovery workflow that makes lost references <strong>visible, traceable and fixable</strong> — right where the user is working.</p>`,
+        },
+        problem: {
+          html: `<p>Users had <strong>no way to trace lost references</strong>. When geometry was deleted, its chip simply vanished from the feature dialog. The feature went into an error or warning state, but nothing told the user <em>what</em> was missing or <em>where</em> it used to be.</p>
+                 <p>That lack of visibility created frustration and <strong>increased cognitive load</strong>: users had to remember their original selections, compare the model by eye and rebuild features through trial and error.</p>
+                 <blockquote><strong>How might we</strong> show users exactly which reference was lost and where, and let them repair it without leaving their flow?</blockquote>`,
+          media: [
+            { src: IMG + "lost-refs-problem.png", alt: "Extrude dialog showing remaining chips while the feature tree shows a warning state with no feedback about what is missing", caption: "In an error/warning state — but no feedback on which reference was lost.", wide: true },
+          ],
+        },
+        research: {
+          html: `<p>I <strong>observed real modelling workflows</strong> and reproduced common edits — deleting a sketch, a face or a body that later features depended on — across the feature set.</p>
+                 <p>The same pattern appeared everywhere: <strong>selection chips silently disappeared</strong> in Extrude, Revolve, Sweep, Combine, Plane and more. Because it happened across so many features, this wasn't a one-off bug but a <strong>systemic gap</strong> in selection feedback.</p>
+                 <ul>
+                   <li>No indication that a reference had existed and was now missing.</li>
+                   <li>No link between the broken feature and the place in the model where the reference used to be.</li>
+                   <li>No guided way to replace the reference — users had to clear and re-select from scratch.</li>
+                 </ul>`,
+          media: [
+            { src: IMG + "lost-refs-research.png", alt: "Four feature dialogs — Extrude, Combine, Plane and Revolve — with empty selection boxes where chips went missing", caption: "Missing chips across Extrude, Combine, Plane and Revolve — the same silent failure in every feature.", wide: true },
+          ],
+        },
+        define: {
+          html: `<p>From the research, I framed the principles for the recovery workflow:</p>
+                 <ul>
+                   <li><strong>Never lose the trace.</strong> A missing reference should stay in the dialog as a placeholder, not disappear.</li>
+                   <li><strong>Show where it was.</strong> Highlight the reference's last known position in the graphics area.</li>
+                   <li><strong>Fix in context.</strong> Let users replace or remove the reference where they're already looking — the model.</li>
+                   <li><strong>One pattern everywhere.</strong> The same behaviour in every feature that takes selections, so users learn it once.</li>
+                 </ul>`,
+        },
+        ideate: {
+          html: `<p>I iterated on multiple workflows to <strong>retain lost or deleted chips in the dialog</strong> and <strong>highlight them</strong>, so users could:</p>
+                 <ul>
+                   <li><strong>Replace</strong> the highlighted lost reference with new geometry, or</li>
+                   <li><strong>Delete</strong> the chip if it's no longer needed —</li>
+                 </ul>
+                 <p>directly from the graphics area. The storyboards evolved over four rounds — first iteration, second iteration, a refined second pass and the final iteration — tested against every feature type, plus an edge case for out-of-date references.</p>`,
+          media: [
+            { src: IMG + "lost-refs-ideation.jpg", alt: "Four rounds of storyboard iterations for the missing reference workflow across feature types", caption: "Four rounds of storyboards, each covering the full set of features that take selections.", wide: true },
+          ],
+        },
+        design: {
+          html: `<p>I built <strong>working prototypes in Adobe XD</strong> to show the end-to-end journey with the highlighted selection chip:</p>
+                 <ul>
+                   <li>The broken feature opens in <strong>edit mode</strong>, and the lost reference stays in the dialog as a <strong>"Missing" chip</strong>.</li>
+                   <li>Clicking the chip <strong>highlights the reference's last position</strong> in the model.</li>
+                   <li>A floating flag offers <strong>Replace</strong> and <strong>Delete</strong> next to the highlighted geometry.</li>
+                   <li>Choosing Replace turns the cursor into <strong>"Replace selection" mode</strong>, so the next pick swaps in the new reference.</li>
+                 </ul>`,
+          media: [
+            { src: IMG + "lost-refs-prototype.jpg", alt: "Annotated prototype: Extrude in edit mode, Missing chip highlighted, last position highlighted on the model and a Replace/Delete flag", caption: "Annotated prototype — Missing chip, highlighted last position, Replace/Delete flag and Replace-selection cursor.", wide: true },
+          ],
+        },
+        validate: {
+          html: `<p>I reviewed the workflow with <strong>engineers</strong> and tested it on <strong>real scenarios of geometry deletion</strong> — deleting sketches, faces and bodies that downstream features depended on.</p>
+                 <ul>
+                   <li><strong>Technical feasibility:</strong> engineering reviews looked at how the highlight and Replace flow should behave for each kind of reference — sketches, faces, edges and bodies.</li>
+                   <li><strong>Coverage:</strong> scenarios ran across Extrude, Revolve, Sweep, Combine, Plane and other features to make sure the pattern held everywhere.</li>
+                   <li><strong>Clarity:</strong> users could identify the lost reference and its location without hunting through the tree.</li>
+                   <li><strong>Control:</strong> keeping both Replace and Delete — rather than auto-repairing — let users preserve their design intent.</li>
+                 </ul>`,
+        },
+        solution: {
+          html: `<p>The shipped workflow <strong>highlights missing references and guides users to replace or delete them directly</strong>:</p>
+                 <ul>
+                   <li><strong>Persistent missing chips</strong> — lost references stay in the feature dialog instead of silently disappearing.</li>
+                   <li><strong>Visual highlight</strong> of where the reference used to be in the graphics area.</li>
+                   <li><strong>Contextual Replace / Delete</strong> actions right next to the highlighted geometry.</li>
+                   <li><strong>Consistent behaviour</strong> across features that take selections — Extrude, Revolve, Combine, Plane and more.</li>
+                 </ul>
+                 <p>It launched in <strong>SOLIDWORKS Cloud R2025x GA</strong>. See it in <a href="https://www.youtube.com/watch?v=2Ncwo5Ts4D4&amp;list=PLiKqXuECiKNLOfRaPw50Z9JlULCJsHHA3&amp;index=3&amp;t=92s" target="_blank" rel="noopener">What's New in SOLIDWORKS Cloud R2025x GA</a> (from 1:32).</p>
+                 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/2Ncwo5Ts4D4?start=92" title="What's New in SOLIDWORKS Cloud R2025x GA — missing references" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`,
+          media: [
+            { src: IMG + "lost-refs-solution-1.png", alt: "Extrude dialog with a highlighted Reference chip and a Replace/Delete flag next to the missing face on the model", caption: "Select the missing reference — its location is highlighted with Replace and Delete right beside it." },
+            { src: IMG + "lost-refs-solution-2.png", alt: "Extrude dialog after replacing the reference, with the new face highlighted on the model", caption: "Replaced in one step — the feature rebuilds with the new reference." },
+            { src: IMG + "lost-refs-solution-3.jpg", alt: "The missing reference workflow in Extrude, Combine, Plane and Revolve dialogs", caption: "One consistent pattern across Extrude, Combine, Plane and Revolve.", wide: true },
+          ],
+        },
+        impact: {
+          html: `<p>Lost references are one of the most common ways a parametric model breaks. Making them traceable likely had impact on both the product and the business:</p>
+                 <ul>
+                   <li><strong>Faster repair</strong> — users fix broken features in a couple of clicks instead of rebuilding them or rolling back edits.</li>
+                   <li><strong>Lower cognitive load</strong> — no need to remember original selections; the model shows what was lost and where.</li>
+                   <li><strong>More confident editing</strong> — when breakage is easy to recover from, users experiment with design changes more freely.</li>
+                   <li><strong>Fewer support cases</strong> around "my feature failed and I don't know why".</li>
+                   <li><strong>Product maturity and adoption</strong> — a highlighted R2025x GA capability that closes a key robustness gap for professional CAD users moving to the cloud.</li>
+                   <li><strong>A reusable interaction pattern</strong> — one selection-feedback model applied across features, reducing design and development effort for new ones.</li>
+                 </ul>
+                 <p><strong>What I learned:</strong> in complex tools, silence is the worst feedback. Keeping a visible trace of what went wrong — and putting the fix exactly where the user is looking — turns a dead end into a quick, recoverable step.</p>`,
+        },
+      },
     },
     {
       id: "messaging",
